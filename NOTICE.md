@@ -10,6 +10,7 @@ Source commit: `866a2a1e4268d0d7897c6a5be4ef1e58e47d7443`
 
 ## 2026-12-19 — LvlGate
 
+- Added Timeline for direct, allocation-free key index lookup with host-side interpolation. This extends the original source snapshot at 7f0b41c.
 - Adapted AnimationClip and TransformSheet into generic Java classes. Kept a shared timestamp lookup and per-joint sampling. Replaced destructive resampling with a bounded table of key indices. Added deterministic duplicate-time handling and separate local time sampling.
 - Reworked Keyframe as an immutable record. Adapted Pose to immutable sparse maps and caller-supplied blending. The host supplies interpolation instead of bundling the upstream transform, entity and rendering stack.
 - Changed the package to com.ecetros.motion and the project name to Ecetros Motion. Added standalone build scripts and synthetic tests.

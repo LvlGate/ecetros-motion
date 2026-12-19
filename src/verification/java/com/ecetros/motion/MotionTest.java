@@ -51,6 +51,17 @@ public final class MotionTest {
         var tracks = new java.util.HashMap<String, TransformSheet<Float>>();
         for (int i = 0; i < 1000; i++) tracks.put("joint" + i, large);
         equal(100.5f, new AnimationClip<>(999, tracks).sample(100.5f).joints().get("joint3"));
+        var index = new Timeline(new float[][]{{0, 1, 1, 2}, {}, {-1, 0, 4}});
+        equal(0, index.next(index.cursor(-2), 0));
+        equal(3, index.next(index.cursor(1), 0));
+        equal(0, index.next(index.cursor(1), 1));
+        equal(2, index.next(index.cursor(1), 2));
+        equal(4, index.next(index.cursor(7), 0));
+        reject(() -> new Timeline(new float[][]{{1, 0}}));
+        reject(() -> new Timeline(new float[][]{{Float.POSITIVE_INFINITY}}));
+        var oversized = new float[1000][1000];
+        for (float[] keys : oversized) for (int i = 0; i < keys.length; i++) keys[i] = i;
+        equal(-1, new Timeline(oversized).cursor(1));
         System.out.println("PASS: clip, cut, sparse blend, validation, bounded fallback, 10000 timeline comparisons");
     }
 }
