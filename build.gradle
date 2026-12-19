@@ -1,0 +1,51 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.ecetros'
+version = '0.1.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    from(['LICENSE', 'NOTICE.md', 'LICENSE-ASSETS']) { into 'META-INF/ecetros-motion' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+tasks.register('motionTest', JavaExec) {
+    dependsOn verificationClasses
+    classpath = sourceSets.verification.runtimeClasspath
+    mainClass = 'com.ecetros.motion.MotionTest'
+}
+tasks.named('test') { dependsOn 'motionTest' }
+
+def libraryJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+tasks.register('verifyLibrary') {
+    dependsOn 'jar'
+    inputs.file(libraryJar)
+    doLast {
+        def notices = ['LICENSE', 'LICENSE-ASSETS', 'NOTICE.md'].collect { "META-INF/ecetros-motion/$it".toString() }
+        def entries = new java.util.zip.ZipFile(libraryJar.get().asFile).withCloseable { zip ->
+            zip.entries().findAll { !it.directory }.collect { it.name }
+        }
+        def unexpected = entries.findAll {
+            !notices.contains(it) && it != 'META-INF/MANIFEST.MF' &&
+                !(it.startsWith('com/ecetros/motion/') && it.endsWith('.class'))
+        }
+        if (unexpected || !entries.containsAll(notices) || !entries.contains('com/ecetros/motion/AnimationClip.class')) {
+            throw new GradleException("Invalid library contents: $unexpected. Check classes and notices.")
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyLibrary' }

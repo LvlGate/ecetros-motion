@@ -1,0 +1,12 @@
+Asset notice for Ecetros Motion
+
+This code-only library contains no game assets. No right to Epic Fight artwork,
+animations, translations, models, textures, sounds or native libraries is granted.
+Upstream asset terms:
+https://github.com/Antikythera-Studios/epicfight/tree/866a2a1e4268d0d7897c6a5be4ef1e58e47d7443/LICENSE-ASSETS
+
+Separately supplied original artwork and animation assets remain the property
+of their respective creators. All rights reserved unless the rights holder
+provides a separate license. Such independent assets are outside LvlGate's
+supplemental code grant to Epic Fight. This notice does not limit GPL rights
+in the source code or its included synthetic tests.

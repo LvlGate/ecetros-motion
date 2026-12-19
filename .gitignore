@@ -1,0 +1,11 @@
+/build/
+/.gradle/
+/out/
+*.class
+*.jar
+*.key
+*.pem
+.env*
+.idea/
+.vscode/
+*.log
